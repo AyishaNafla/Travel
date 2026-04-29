@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignUp</title>
+</head>
+<body>
+    <h2>SIGN UP</h2>
+    <form id="form">
+        <label for="username">USERNAME:</label><br>
+        <input type="text" required id="username"><br>
+
+        <label for="email">EMAIL:</label><br>
+        <input type="email" required id="email"><br>
+
+        <label for="password">PASSWORD:</label><br>
+        <input type="password" required id="password" minlength="5"><br>
+
+        <label for="cpassword">CONFIRM PASSWORD:</label><br>
+        <input type="password" required id="cpassword" minlength="5"><br><br>
+
+        <input type="submit" value="Sign Up">
+
+        <p>Already have an account? <a href="login.html">LOG IN</a></p>
+
+        <script>
+            document.getElementById('form').addEventListener("submit",function (e) {
+                e.preventDefault();
+                const username=document.getElementById("username").value;
+                const email=document.getElementById("email").value;
+                const password=document.getElementById("password").value;
+                const cpassword=document.getElementById("cpassword").value;
+
+                if (password!==cpassword) {
+                    alert("passwords does not match :(")
+                    return;
+                }
+                const user={
+                    username:username,
+                    email:email,
+                    password:password
+                };
+
+                localStorage.setItem("user",JSON.stringify(user));
+                alert("signup successful :)");
+                window.location.href="login.html";
+            });
+        </script>
+    </form>
+</body>
+</html>

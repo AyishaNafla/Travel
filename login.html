@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogIn</title>
+</head>
+<body>
+    <h2>LOG IN</h2>
+    <form id="myForm">
+
+        <label for="email">EMAIL:</label><br>
+        <input type="email" required id="email"><br>
+
+        <label for="password">PASSWORD:</label><br>
+        <input type="password" required id="password" minlength="5"><br><br>
+
+        <input type="submit" value="Log In">
+
+        <p>Don't have an account? <a href="signup.html">SIGN UP</a></p>
+
+        <script>
+            document.getElementById("myForm").addEventListener("submit",function (e) {
+                e.preventDefault();
+
+                const email=document.getElementById("email").value;
+                const password=document.getElementById("password").value;
+                const savedUser=JSON.parse(localStorage.getItem("user"));
+
+                if (!savedUser) {
+                    alert("No User Found :( Please Sign Up First.");
+                    return;
+                }
+
+                if (email===savedUser.email && password===savedUser.password) {
+                    alert("Login Successful :)")
+                    window.location.href="dashboard.html"
+                }else{
+                    alert("Invalid Email or Password :(")
+                }
+            })
+        </script>
+    </form>
+</body>
+</html>
